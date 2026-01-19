@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Main Brand Colors */
+    --background: 30 56% 96%; /* #FEF6ED */
+    --foreground: 26 26% 36%; /* #725844 */
+    
+    --card: 28 54% 93%; /* #FAEDE1 */
+    --card-foreground: 26 26% 36%;
+    
+    --popover: 28 54% 93%;
+    --popover-foreground: 26 26% 36%;
+    
+    --primary: 30 27% 55%; /* #AE8E71 */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 34 9% 74%;
+    --secondary-foreground: 26 26% 36%;
+    
+    --muted: 30 50% 90%;
+    --muted-foreground: 26 18% 40%;
+    
+    --accent: 28 54% 93%;
+    --accent-foreground: 26 26% 36%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 30 40% 85%;
+    --input: 30 40% 85%;
+    --ring: 30 27% 55%;
+    
+    --radius: 0.5rem;
+    
+    /* Custom Brand Colors */
+    --navbar: 30 50% 96%; /* #FBF5EF */
+    --footer: 26 26% 28%;
+    --footer-foreground: 0 0% 100%;
+    --gold: 38 60% 55%;
+    --blush: 28 54% 93%;
+    --nude: 30 50% 90%;
+    
+    /* Sidebar (keeping defaults) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 214 52% 10%;
+    --foreground: 220 14% 90%;
+    
+    --card: 214 52% 15%;
+    --card-foreground: 220 14% 90%;
+    
+    --popover: 214 52% 15%;
+    --popover-foreground: 220 14% 90%;
+    
+    --primary: 207 82% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 214 40% 20%;
+    --secondary-foreground: 220 14% 90%;
+    
+    --muted: 214 40% 20%;
+    --muted-foreground: 220 14% 70%;
+    
+    --accent: 30 40% 25%;
+    --accent-foreground: 220 14% 90%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214 40% 25%;
+    --input: 214 40% 25%;
+    --ring: 207 82% 50%;
+    
+    --navbar: 214 52% 12%;
+    --footer: 214 52% 8%;
+    --footer-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .container-padded {
+    @apply mx-auto px-10;
+    max-width: calc(100% - 80px);
+  }
+  
+  @media (max-width: 768px) {
+    .container-padded {
+      @apply px-5;
+      max-width: calc(100% - 40px);
+    }
+  }
+}
+
+@layer utilities {
+  /* Smooth scrolling */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+  
+  /* Elegant transitions */
+  .transition-elegant {
+    @apply transition-all duration-500 ease-in-out;
+  }
+  
+  /* Hover lift effect */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-2;
+  }
+  
+  /* Gradient overlays */
+  .overlay-gradient {
+    background: linear-gradient(180deg, transparent 0%, rgba(24, 49, 83, 0.6) 100%);
+  }
+  
+  /* Text shadow for hero */
+  .text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Card shadow */
+  .card-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Image zoom on hover */
+  .img-zoom {
+    @apply transition-transform duration-700 ease-out;
+  }
+  
+  .group:hover .img-zoom {
+    @apply scale-110;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
